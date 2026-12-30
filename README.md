@@ -1,5 +1,7 @@
 # Gospel Records Digital 2027
 
+Link: https://site-proj.github.io/gospelrecordsdigital/
+
 ## Como abrir
 
 Extraia o ZIP inteiro e abra `index.html` no Chrome ou no Edge. Não precisa de internet nem de instalação.
