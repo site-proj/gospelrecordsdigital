@@ -315,3 +315,4 @@ body[data-bg=branco].rola #barra::before,body[data-bg=kids].rola #barra::before,
 @media screen and (orientation:portrait) and (max-height:800px) and (max-width:599px){.cena:has(.ctrl){padding-top:8.9rem;gap:.3rem}.sd .cena:has(.trk){padding-top:9.4rem}}
 /* abertura: o azul do logo cobre a tela inteira em qualquer formato, e os botões ficam acima da barra */
 @media screen{#filme{transition:background-color .35s}#filme.azul{background:#204b8f}body:not(.tocando) .f-ctl{bottom:var(--bh,46px)}}
+@media screen and (orientation:portrait) and (max-width:599px){.cena .fases~.det{min-height:7.4em}}
