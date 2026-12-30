@@ -49,7 +49,7 @@
     n = Math.max(0, Math.min(T.length - 1, n)); if (n === i) return; var volta = n < i, ant = vivas.pop(); vivas.splice(0).forEach(tira); vez++; tempos.splice(0).forEach(clearTimeout); var c0 = i >= 0 && dkl && dkl[0][2] ? centro() : null;
     var m = monta(n), t = m.t; if (!calmo) veste(m.e); i = n; palco.append(m.f, m.e); vivas.push(m); if (ant) vivas.unshift(ant);
     B.dataset.bg = t.bg; B.classList.toggle('na-abertura', !!t.filme); api.gira(0); poeDisco(t.disco, t.discoP, sem);
-    if (t.filme) abre(m.e); else fecha(); if (t.f) t.f(m.e, api); if (!calmo) espelha(m.e); videos(m.e); if (!calmo) conta(m.e); passa(ant, m, sem || calmo || !ant ? '' : volta ? 'volta' : t.tr, c0); chrome(); notas(); prepara(n + 1);
+    if (t.filme) abre(m.e); else fecha(); if (t.f) t.f(m.e, api); if (!calmo) espelha(m.e); videos(m.e); if (!calmo) conta(m.e); passa(ant, m, sem || calmo || !ant ? '' : volta ? 'volta' : t.tr, c0); chrome(); notas(); prepara(n + 1); rola(); setTimeout(rola, 60);
     if (!LAB) try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { /* arquivo local */ }
   }
   function tira(m) { [m.f, m.e].forEach(function (x) { $$('video', x).forEach(function (v) { v.pause(); }); x.remove(); }); var k = vivas.indexOf(m); if (k >= 0) vivas.splice(k, 1); }
@@ -73,11 +73,14 @@
 
   /* ---------- abertura ---------- */
   var filme = $('#filme'), vid = $('#filme video');
-  function abre(el) { filme.hidden = false; vid.currentTime = 0; filme.classList.remove('toca'); B.classList.remove('tocando'); }
+  /* celular e tablet em pé usam o filme vertical; o navegador só baixa um dos dois */
+  function escolhe() { var u = innerHeight > innerWidth ? vid.dataset.v : vid.dataset.h; if (vid.dataset.atual === u) return; vid.dataset.atual = u; vid.src = window.ARQ ? window.ARQ(u) : u; }
+  addEventListener('resize', function () { if (!filme.hidden && !filme.classList.contains('toca')) escolhe(); });
+  function abre(el) { escolhe(); filme.hidden = false; vid.currentTime = 0; filme.classList.remove('toca'); B.classList.remove('tocando'); }
   function fecha() { if (!filme.hidden) { vid.pause(); filme.hidden = true; B.classList.remove('tocando'); } }
   function toca() { filme.classList.add('toca'); B.classList.add('tocando'); cheia(1); var p = vid.play(); if (p) p.catch(function () { ir(1); }); }
   $('#f-inicio').onclick = toca; $('#f-play').onclick = function () { vid.paused ? vid.play() : vid.pause(); };
-  $('#f-pula').onclick = $('#f-pula0').onclick = function () { ir(1); }; vid.onplay = vid.onpause = function () { $('#f-play').textContent = vid.paused ? 'Reproduzir' : 'Pausar'; }; vid.onended = function () { B.classList.remove('tocando'); }; vid.ontimeupdate = function () { $('#f-bar').style.transform = 'scaleX(' + (vid.duration ? vid.currentTime / vid.duration : 0) + ')'; };
+  $('#f-pula').onclick = $('#f-pula0').onclick = function () { ir(1); }; vid.onplay = vid.onpause = function () { $('#f-play').textContent = vid.paused ? 'Reproduzir' : 'Pausar'; }; vid.onended = function () { B.classList.remove('tocando'); }; vid.ontimeupdate = function () { filme.classList.toggle('azul', vid.currentTime > 11.45); $('#f-bar').style.transform = 'scaleX(' + (vid.duration ? vid.currentTime / vid.duration : 0) + ')'; };
 
   /* ---------- controles ---------- */
   function chrome() {
@@ -125,6 +128,7 @@
   document.addEventListener('visibilitychange', function () { B.classList.toggle('parado', document.hidden); if (document.hidden && !vid.paused) vid.pause(); });
 
   /* celular: avisa quando a tela continua para baixo */
+  function medeBarra() { document.documentElement.style.setProperty('--bh', $('#barra').offsetHeight + 'px'); } addEventListener('resize', medeBarra); setTimeout(medeBarra, 0);
   function rola() { if (!fluxo.matches) { B.classList.remove('rola'); return; } var e = $('.tela:not(.sai)'); B.classList.toggle('rola', !!e && fluxo.matches && e.scrollHeight - e.clientHeight - e.scrollTop > 24); }
   document.addEventListener('scroll', rola, true); addEventListener('resize', rola); setInterval(rola, 800);
 

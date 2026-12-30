@@ -292,3 +292,26 @@ video{pointer-events:none}.qd::after,.yt-v::after{content:"";position:absolute;i
 @media screen and (max-width:384px){#barra{gap:.1rem;padding-left:.4rem;padding-right:.4rem;font-size:13px}#barra button{padding-left:.6rem;padding-right:.6rem}}
 @media screen and (orientation:portrait) and (min-width:600px){.cena>h2{max-width:78%}.cena:has(.faixas)>h2 wbr{display:inline}.sd .cena .disc-svg{width:min(60vw,38vh)!important;height:min(60vw,38vh)!important}}
 .qd canvas{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ============ revisão do celular (30/12) ============ */
+@media screen and (orientation:portrait){
+#filme{transition:background-color .35s}#filme.azul{background-color:#204b8f}
+.f-ctl{bottom:var(--bh,3.6rem);padding:1.2rem 1.6rem;gap:1rem}
+.fundo.bg-rem::after{content:"";position:absolute;left:0;right:0;top:0;height:22vh;background:linear-gradient(rgba(10,3,2,.88),transparent)}
+}
+@media screen and (orientation:portrait) and (max-aspect-ratio:62/100){#filme.toca video{object-fit:cover}}
+body[data-bg=branco].rola #barra::before,body[data-bg=kids].rola #barra::before,body[data-bg=samba].rola #barra::before{border-color:var(--ac);filter:none}
+/* celular com a barra do navegador aberta */
+@media screen and (orientation:portrait) and (max-height:800px) and (max-width:599px){
+.cena{padding-top:9.4rem;padding-bottom:6.2rem;gap:1.45rem}.cena .a.selo{top:2rem;width:13.4rem!important}.sd .cena{padding-top:8.6rem}
+.cena .disc-svg:not(.anelt){width:min(62vw,31vh)!important;height:min(62vw,31vh)!important}
+.cena .anelt.disc-svg{width:min(44vw,21vh)!important;height:min(44vw,21vh)!important}
+.cena .qd.curto,.cena .qd.ao{aspect-ratio:1}.cena:has(>.qd){gap:.8rem 1.4rem}
+.cena .fases~.det{min-height:7.4em}.cena .fdet{min-height:0}
+.cenas li{padding:.6rem 0 .8rem}.cenas .pista{height:1.4rem}
+.cena:has(.ctrl){gap:.5rem}.tr,.tr input{height:2.6rem}
+}
+@media screen and (orientation:portrait){.cena:has(.mapa){padding-top:max(11.4rem,102px);gap:1.1rem}.mapa{gap:.6rem .7rem}.mapa button{min-height:38px}.mapa~.det{min-height:9em}.capinhas img{width:22%}.ctrl .S{font-size:max(1.3rem,13px)}}
+@media screen and (orientation:portrait) and (max-height:800px) and (max-width:599px){.cena:has(.ctrl){padding-top:8.9rem;gap:.3rem}.sd .cena:has(.trk){padding-top:9.4rem}}
+/* abertura: o azul do logo cobre a tela inteira em qualquer formato, e os botões ficam acima da barra */
+@media screen{#filme{transition:background-color .35s}#filme.azul{background:#204b8f}body:not(.tocando) .f-ctl{bottom:var(--bh,46px)}}
